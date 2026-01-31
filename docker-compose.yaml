@@ -33,12 +33,24 @@ services:
     depends_on:
       - prometheus
 
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "16686:16686" # Jaeger UI
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
+      - "9411:9411" # Zipkin compatible endpoint
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+
   order:
     build:
       context: ./services/order
       dockerfile: Dockerfile
     expose:
       - "9092"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=jaeger:4317
 
   inventory:
     build:
@@ -46,3 +58,5 @@ services:
       dockerfile: Dockerfile
     expose:
       - "9090"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=jaeger:4317

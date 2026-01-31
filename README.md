@@ -10,13 +10,15 @@ graph LR
     Envoy -->|gRPC<br/>:9092| Order[Order Service]
     Envoy -->|gRPC<br/>:9090| Inventory[Inventory Service]
     Envoy -->|Metrics| Prometheus[Prometheus<br/>:9090]
+    Envoy -->|Traces| Jaeger[Jaeger<br/>:16686]
     Prometheus --> Grafana[Grafana<br/>:3000]
-    
+
     style Envoy fill:#4B8BBE
     style Order fill:#88C999
     style Inventory fill:#88C999
     style Prometheus fill:#E6522C
     style Grafana fill:#F46800
+    style Jaeger fill:#60D0E4
 ```
 
 - **Envoy Proxy** - API Gateway with gRPC-JSON transcoding, JWT auth, and routing
@@ -24,13 +26,16 @@ graph LR
 - **Inventory Service** - gRPC microservice for inventory management (port 9090)
 - **Prometheus** - Metrics collection
 - **Grafana** - Metrics visualization
+- **Jaeger** - Distributed tracing and request flow visualization
 
 ## Features
 
 - 🔄 gRPC to REST API transcoding
 - 🔐 JWT authentication with JWKS
 - 📊 Prometheus metrics and Grafana dashboards
+- 🔍 Distributed tracing with Jaeger
 - 🚦 CORS support
+- 📝 Protocol Buffers with Buf
 - 📝 Protocol Buffers with Buf
 
 ## Quick Start
@@ -72,6 +77,8 @@ curl -X POST http://localhost:10000/orders \
 
 - **Envoy Admin**: http://localhost:9901
 - **Prometheus**: http://localhost:9090
+- **Grafana**: http://localhost:3000 (admin/admin)
+- **Jaeger UI**: http://localhost:16686
 - **Grafana**: http://localhost:3000 (admin/admin)
 
 ## Development
