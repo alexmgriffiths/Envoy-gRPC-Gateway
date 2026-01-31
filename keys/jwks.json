@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "poc-001",
+      "use": "sig",
+      "alg": "RS256",
+      "n": "sVThRP_O62K6I2ECCICxekHJXRvJ_8vh0A2P-dbaVZexcLLk9ZDpRitJSyNufimsGcSZtzgy4b_SjBu1_g9LHJeJ7rHawZNJsj8xoQiinwQfzFjyJ7pji6Q4ctJM3DGXGDiSmnlEaOhWUzkM-u8J6WE3mGai1GB0lYrWOkxbEKIiF-10Fi0LibbxRupMDDjKjqeQO37rh4Akn6uJhyHdHSrK-UuInRXvbNDhCtmtRN-VrGYLE4l5Tx5RJsMQ5VvWyX8w7iaHjWhKzgAFi_ctNAE1K_QZ59zvf_osMvztvNkqWvdHewv91CmINfIvObK2FklOWhcmVzZZwoG8Uxv4UQ",
+      "e": "AQAB"
+    }
+  ]
+}

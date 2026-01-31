@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  envoy:
+    image: envoyproxy/envoy:v1.30-latest
+    ports:
+      - "10000:8080"
+      - "9901:9901"
+    volumes:
+      - ./envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - ./envoy/descriptor.pb:/etc/envoy/descriptor.pb:ro
+      - ./keys/jwks.json:/etc/envoy/jwks/jwks.json
+    depends_on:
+      - order
+      - inventory
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - envoy
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+
+  order:
+    build:
+      context: ./services/order
+      dockerfile: Dockerfile
+    expose:
+      - "9092"
+
+  inventory:
+    build:
+      context: ./services/inventory
+      dockerfile: Dockerfile
+    expose:
+      - "9090"
